@@ -1,118 +1,231 @@
-```markdown
-# Secure Network Automation & Configuration Validation Platform
+# 🔐 Secure Network Automation & Configuration Validation Platform
 
-![Platform Execution](Assets/Terminal_output.png)
+<p align="center">
+  <img src="Assets/Terminal_output.png" alt="Platform Execution - Terminal Audit Output" width="850">
+</p>
 
-## Overview
-The **Secure Network Automation & Configuration Validation Platform** is a robust, enterprise-grade Python framework engineered to automate network compliance audits, streamline configuration management, and enforce rigorous security baselines across multi-vendor network topologies. 
+## 📌 Overview
 
-By leveraging a decoupled **Policy-as-Code** architecture, the platform separates compliance rule definitions from execution logic. This ensures network engineers and security auditors can scale their defensive postures, eliminate human configuration drift, and instantly identify vulnerabilities across routers, switches, and firewalls without altering core program scripts.
+The **Secure Network Automation & Configuration Validation Platform** is a Python-based security auditing framework designed to automate network configuration reviews, validate security policies, and identify potential misconfigurations across enterprise network infrastructure.
 
-## Core Architecture & Workflow
-1. **Inventory Ingestion:** The platform reads structured device mappings from CSV files (`devices.csv`), identifying node roles, platforms, and associated configuration file paths.
-2. **Configuration Parsing:** Raw configuration text files (stored in `Data/Configs/`) are loaded dynamically, representing current operational states or historical baselines.
-3. **Policy-as-Code Engine:** Rules and security controls are defined centrally in a structured JSON schema (`network_security_policy.json`), allowing seamless modification of compliance requirements.
-4. **Compliance Audit & Scoring:** The core script evaluates each device configuration line-by-line against security checks, calculating automated risk scores and categorizing findings into high, medium, and low severities.
-5. **Persistent Reporting:** Audit outcomes are simultaneously output to the real-time terminal dashboard and written out to a persistent timestamped file within the `Reports/` directory.
+Built around a **Policy-as-Code architecture**, the platform separates security policy definitions from the core validation logic. This allows network engineers and security auditors to modify compliance requirements without changing the underlying application code.
 
-## Key Features & Capabilities
-* **Dynamic Policy Engine:** Centralizes security compliance rules into an editable JSON format, eliminating hardcoded validation logic.
-* **Granular Risk Scoring:** Automatically evaluates security violations to quantify node-level risk postures.
-* **Heterogeneous Asset Management:** Handles multi-vendor device configurations seamlessly using scalable inventory tracking.
-* **Audit Trail Generation:** Produces clean, structured text reports suitable for compliance tracking, stakeholder reviews, and historical record-keeping.
-* **Built-in Quality Assurance:** Features an integrated `unittest` suite (`Tests/test_validator.py`) ensuring continuous logic integrity and reliable code execution.
+The framework analyzes network device configurations, identifies security weaknesses, evaluates compliance violations, and generates structured audit reports with severity-based risk classifications.
 
-## Project Directory Structure
+The project demonstrates how Python automation can support network security operations, configuration management, and infrastructure compliance assessments.
+
+## 🏗️ Core Architecture & Workflow
+
+The platform follows a modular workflow that separates device inventory, configuration data, security policies, validation logic, and reporting.
+
+### 1. 📋 Inventory Ingestion
+Reads structured device information from `devices.csv`, identifying device names, platforms, roles, and corresponding configuration file locations.
+
+### 2. 📂 Configuration Parsing
+Loads raw network configuration files from `Data/Configs/` for analysis. These files represent device configurations collected for security assessment.
+
+### 3. ⚙️ Policy-as-Code Engine
+Retrieves security controls from `Policies/network_security_policy.json`. Compliance rules are centrally defined in JSON, allowing security requirements to be updated independently of the validation scripts.
+
+### 4. 🔍 Compliance Auditing & Risk Scoring
+Analyzes device configurations against the defined security policies, identifies non-compliant settings, and categorizes findings according to their severity:
+
+- 🔴 HIGH – Critical security misconfigurations.
+- 🟠 MEDIUM – Security weaknesses requiring attention.
+- 🟡 LOW – Recommended security improvements.
+
+### 5. 📊 Reporting & Audit Trail
+Displays audit results in the terminal and generates persistent reports inside the `Reports/` directory for compliance reviews, troubleshooting, and historical tracking.
+
+## 🚀 Key Features & Capabilities
+
+- **⚙️ Dynamic Policy Engine:** Uses an editable JSON policy structure to manage security controls without modifying the core validation logic.
+
+- **📊 Risk-Based Assessment:** Evaluates configuration violations and assigns severity levels to help prioritize remediation activities.
+
+- **🌐 Multi-Device Inventory Management:** Supports structured inventory tracking for different network devices and configuration platforms.
+
+- **🔍 Automated Configuration Auditing:** Inspects configuration files to identify insecure management services, missing security controls, and policy violations.
+
+- **📝 Audit Report Generation:** Produces structured reports containing compliance findings and security assessment results.
+
+- **🧪 Automated Unit Testing:** Includes a Python `unittest` suite to validate application logic and improve execution reliability.
+
+- **🔒 Zero Third-Party Dependencies:** Uses Python's standard library, making the platform lightweight and easy to deploy.
+
+## 🛡️ Security Policy Controls
+
+The default policy engine evaluates network configurations against a set of foundational security controls inspired by common enterprise network security practices.
+
+| Severity | Security Control | Validation Objective |
+|---|---|---|
+| 🔴 HIGH | SSH Version 2 | Checks whether secure SSH v2 management is configured. |
+| 🔴 HIGH | Telnet Mitigation | Identifies insecure, unencrypted Telnet management access. |
+| 🟠 MEDIUM | HTTP Management | Detects enabled HTTP management services. |
+| 🟡 LOW | Password Encryption | Checks for `service password-encryption`. |
+| 🟡 LOW | MOTD Banner | Validates the presence of an organizational warning banner. |
+
+**Note:** These are baseline configuration checks, not a complete security certification. Some controls require contextual validation. For example, the presence of SSH version 2 alone does not guarantee secure SSH access, and Cisco password obfuscation is not equivalent to strong cryptographic password storage.
+
+## 📂 Project Directory Structure
+
 ```text
 Secure-Network-Automation/
 │
-├── Assets/                 # Visual project assets and documentation screenshots
+├── 📁 Assets/
 │   ├── .gitkeep
 │   └── Terminal_output.png
 │
-├── Backups/                # Historical configuration archives and pre-audit snapshots
+├── 📁 Backups/
 │   ├── .gitkeep
 │   └── EDGE-RTR-02_backup.txt
 │
-├── Data/                   # Core input data, device mappings, and raw configurations
-│   ├── Configs/
+├── 📁 Data/
+│   ├── 📁 Configs/
 │   │   ├── CORE-SW-02.txt
 │   │   ├── DMZ-FW-02.txt
 │   │   └── EDGE-RTR-02.txt
+│   │
 │   └── devices.csv
 │
-├── Policies/               # Centralized security control definitions (Policy-as-Code)
+├── 📁 Policies/
 │   └── network_security_policy.json
 │
-├── Reports/                # Automated audit output logs and compliance summaries
+├── 📁 Reports/
 │   └── network_security_report.txt
 │
-├── Scripts/                # Core execution logic and automation pipelines
+├── 📁 Scripts/
 │   └── main.py
 │
-├── Tests/                  # Automated unit test suite verifying validation logic
+├── 📁 Tests/
 │   └── test_validator.py
 │
 └── README.md
-
 ```
 
-## Security Policy Controls
+## 💻 Installation & Setup
 
-The default policy engine inspects configurations for compliance with standard industry security baselines:
+### Prerequisites
 
-* **[HIGH] Secure Management Access:** Verifies that secure remote administration utilizes SSH version 2 (`ip ssh version 2`).
-* **[HIGH] Cleartext Protocol Mitigation:** Identifies and flags legacy, unencrypted management protocols such as Telnet.
-* **[MEDIUM] Web Management Services:** Detects enabled HTTP server instances (`ip http server`) that risk exposing device interfaces.
-* **[LOW] Credential Protection:** Enforces local password encryption standards (`service password-encryption`).
-* **[LOW] Regulatory Banners:** Validates the presence of mandatory legal or organizational MOTD warning banners.
+- Python 3.10 or higher.
+- Git.
+- Windows, Linux, or macOS.
+- Terminal or PowerShell.
 
-## Installation & Setup
+No external Python packages are required. The project uses Python's built-in standard library.
 
-1. **Clone the Repository:**
+### 1. Clone the Repository
+
 ```bash
-git clone [https://github.com/Umar-Farooq-Shaikh/Secure-Network-Automation.git](https://github.com/Umar-Farooq-Shaikh/Secure-Network-Automation.git)
-cd Secure-Network-Automation
-
+git clone https://github.com/Umar-Farooq-Shaikh/Secure-Network-Automation.git
 ```
 
+### 2. Navigate to the Project Directory
 
-2. **Verify Environment Requirements:** Ensure Python 3.10 or higher is installed on your local machine or automation server. No external third-party pip packages are required, as the platform relies entirely on Python's robust standard library.
+```bash
+cd Secure-Network-Automation
+```
 
-## Usage Guide
+### 3. Verify Python Installation
 
-### Running Compliance Audits
+```bash
+python --version
+```
 
-Execute the main automation pipeline from the root directory via your terminal or PowerShell:
+Ensure Python 3.10 or higher is installed.
+
+## ▶️ Usage Guide
+
+### 🔍 Running Configuration Audits
+
+Execute the main validation script from the project root directory:
 
 ```bash
 python Scripts/main.py
-
 ```
 
-### Executing Unit Tests
+The application loads the device inventory, retrieves the corresponding configuration files, evaluates them against the defined security policies, and displays the audit results.
 
-To verify the integrity of the validation logic and run the automated test suite, execute:
+### 🧪 Executing Unit Tests
+
+Run the automated test suite to verify the validation logic:
 
 ```bash
-python -m unittest discover -s Tests
-
+python -m unittest discover -s Tests -v
 ```
 
-## Output & Reporting Example
+The test suite helps identify unexpected behavior and ensures that the core validation functions operate as intended.
 
-Upon successful execution, the platform prints a summary dashboard to standard output and generates an audit log at **`Reports/network_security_report.txt`**.
+## 📊 Output & Reporting
 
-## Future Roadmap
+After executing the audit process, the platform generates two forms of output:
 
-* Integration with network automation libraries (Netmiko/Napalm) for live device polling.
-* Expansion of the JSON policy schema to cover advanced routing protocol security (BGP/OSPF authentication).
-* Web-based dashboard interface for visualizing global compliance metrics.
+**1. Terminal Dashboard**
+
+Displays the audit execution summary, device-level findings, and severity classifications directly in the terminal.
+
+**2. Persistent Audit Report**
+
+Saves the assessment results to:
+
+```text
+Reports/network_security_report.txt
+```
+
+The generated report provides a record of detected configuration weaknesses and can be used for further investigation and remediation planning.
+
+## 🛣️ Future Development Roadmap
+
+The following enhancements are planned to extend the platform towards enterprise network automation and continuous security monitoring.
+
+- [ ] 🌐 **Live Device Connectivity:** Integrate Netmiko or NAPALM to retrieve configurations directly from network devices through secure management connections.
+- [ ] 🔐 **Advanced Routing Security:** Introduce validation checks for BGP authentication, OSPF authentication, and routing security configurations.
+- [ ] 🛡️ **Advanced Access Controls:** Add ACL validation, SNMP security checks, and management-plane hardening.
+- [ ] 📊 **Compliance Dashboard:** Develop a web-based dashboard for visualizing device compliance and risk distribution.
+- [ ] 📁 **Configuration Change Detection:** Compare current configurations against approved baselines to identify unauthorized changes and configuration drift.
+- [ ] 📈 **Historical Risk Tracking:** Maintain historical audit records and track remediation progress.
+- [ ] 🔄 **CI/CD Integration:** Integrate automated configuration validation into network configuration deployment workflows.
+
+## 🎯 Learning Outcomes
+
+This project demonstrates practical experience and learning in:
+
+- Python-based network automation.
+- Policy-as-Code architecture.
+- Network configuration analysis.
+- Security baseline validation.
+- Risk classification and compliance auditing.
+- JSON-based policy management.
+- Automated testing using Python `unittest`.
+- Infrastructure security and configuration management.
+
+## 🧰 Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| 🐍 Python 3.10+ | Core application and validation logic |
+| 📄 JSON | Security policy definitions |
+| 📊 CSV | Network device inventory |
+| 🧪 unittest | Automated testing |
+| 🌐 Cisco IOS | Sample network configurations |
+| 🖥️ CLI | Audit execution and reporting |
+
+## 📌 Project Information
+
+| Category | Details |
+|---|---|
+| Project Type | Network Security Automation |
+| Architecture | Policy-as-Code |
+| Language | Python |
+| Dependencies | Python Standard Library |
+| Environment | Cross-platform |
+| Current Implementation | File-based configuration auditing |
+| Development Status | Ongoing |
 
 ---
 
-*Developed as a portfolio project demonstrating modern network automation, software engineering best practices, and infrastructure security compliance.*
+⭐ **Project Objective**
 
-```
+To develop a scalable foundation for automated network security auditing by combining Python programming, configuration validation, and policy-driven compliance checks.
 
-```
+*Developed as a hands-on portfolio project exploring network automation, infrastructure security, and security compliance engineering.*
